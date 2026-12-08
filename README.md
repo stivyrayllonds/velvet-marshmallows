@@ -142,7 +142,7 @@ This project helped me develop practical skills in:
 
 ## Live Demo
 
-**Coming soon.**
+**[Coming soon.](https://velvet-marsh.netlify.app/)**
 
 ## Disclaimer
 
