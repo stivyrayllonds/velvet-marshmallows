@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Velvet Marshmallows — a cozy coffee shop serving delightful hot and iced drinks.">
+    <title>Velvet Marshmallows | Coffee & Cozy Moments</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js" defer></script>
+    <script src="account-link.js" defer></script>
+    <script src="staff-link.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Velvet <span>Marshmallows.</span></a>
+
+            <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+           <nav class="navigation">
+           <a href="index.html" class="active">Home</a>
+           <a href="#story">Our Story</a>
+           <a href="menu.html">Menu</a>
+           <a href="#reviews">Reviews</a>
+           <a href="rewards.html">Rewards</a>
+        <a href="staff.html" class="staff-link" hidden>Staff Panel</a>
+        <a href="login.html" class="account-link">My Account</a>
+    </nav>
+
+            <a href="menu.html" class="button button-small header-cta">Explore Menu</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <p class="eyebrow">A LITTLE CUP OF HAPPINESS</p>
+                    <h1>Make room for <span>something sweet.</span></h1>
+                    <p class="hero-description">
+                        Your cozy corner for comforting coffee, creamy creations
+                        and little moments worth slowing down for.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="menu.html" class="button">Discover Our Menu</a>
+                        <a href="#story" class="text-link">Get to know us <span>→</span></a>
+                    </div>
+
+                    <div class="hero-note">
+                        <span class="note-icon">✳</span>
+                        <p>Made with love, served with a little magic.</p>
+                    </div>
+                </div>
+
+                <div class="hero-image-wrap">
+                    <img src="images/hero-coffee.jpg" alt="A cozy cup of coffee with a marshmallow topping" class="hero-image">
+                    <div class="image-label">
+                        <span>YOUR DAILY</span>
+                        <strong>Happy Place</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REWARDS PROMO -->
+        <section class="rewards-promo">
+            <div class="container">
+                <a href="rewards.html" class="promo-card">
+                    <div class="promo-copy">
+                        <p class="eyebrow">A LITTLE TREAT FOR YOU</p>
+                        <h2>Good coffee deserves <span>good rewards.</span></h2>
+                        <p>Collect points with every visit and turn them into your next favorite drink.</p>
+                        <span class="promo-link">Discover your rewards <span>→</span></span>
+                    </div>
+
+                    <div class="promo-visual" aria-hidden="true">
+                        <div class="mini-card">
+                            <span class="mini-card-brand">Velvet Marshmallows.</span>
+                            <span class="mini-card-symbol">✳</span>
+                            <span class="mini-card-caption">A little sweetness goes a long way.</span>
+                            <span class="mini-card-points">YOUR REWARDS CARD</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- BENEFITS -->
+        <section class="benefits section-padding" id="story">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">WHY YOU'LL LOVE US</p>
+                    <h2>More than just <span>a coffee break.</span></h2>
+                    <p>We believe the best days are made of simple, lovely things.</p>
+                </div>
+
+                <div class="benefit-grid">
+                    <article class="benefit-card">
+                        <div class="benefit-icon">☕</div>
+                        <h3>Made with care</h3>
+                        <p>Every cup is prepared with attention, quality ingredients and a little extra love.</p>
+                    </article>
+
+                    <article class="benefit-card">
+                        <div class="benefit-icon">♡</div>
+                        <h3>Cozy atmosphere</h3>
+                        <p>A warm, welcoming space to catch up, unwind or enjoy a moment to yourself.</p>
+                    </article>
+
+                    <article class="benefit-card">
+                        <div class="benefit-icon">✳</div>
+                        <h3>Something for everyone</h3>
+                        <p>From classic hot coffee to refreshing iced favorites, there is a cup for every mood.</p>
+                    </article>
+
+                    <article class="benefit-card">
+                        <div class="benefit-icon">🎁</div>
+                        <h3>Little rewards</h3>
+                        <p>Every visit brings you closer to a treat with our simple rewards program.</p>
+                    </article>
+                </div>
+
+                <div class="center-button">
+                    <a href="menu.html" class="button">Explore Our Menu</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="reviews section-padding" id="reviews">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">KIND WORDS</p>
+                    <h2>Love in every <span>little review.</span></h2>
+                    <p>A few lovely words from our imaginary happy customers.</p>
+                </div>
+
+                <div class="review-grid">
+                    <article class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">“The vanilla latte is so comforting! Such a lovely place to slow down and enjoy the day.”</p>
+                        <p class="review-author">— Emily R.</p>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">“Beautiful atmosphere, friendly service and the cutest marshmallow hot chocolate.”</p>
+                        <p class="review-author">— Daniel M.</p>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">“My new favorite coffee spot. The drinks are delicious and the little details make it special.”</p>
+                        <p class="review-author">— Sophie L.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Velvet <span>Marshmallows.</span></a>
+                    <p>Warm cups, sweet moments and a little everyday magic.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <a href="index.html">Home</a>
+                    <a href="menu.html">Our Menu</a>
+                    <a href="rewards.html">Rewards Card</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Find Us</h3>
+                    <p>12 Coffee Lane, Sweetville</p>
+                    <p>Monday – Sunday</p>
+                    <p>8:00 AM – 8:00 PM</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Say Hello</h3>
+                    <a href="mailto:hello@velvetmarshmallows.example">hello@velvetmarshmallows.example</a>
+                    <a href="tel:+10000000000">+1 (000) 000-0000</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span class="current-year">2026</span> Velvet Marshmallows. All rights reserved.</p>
+                <p class="disclaimer">This is an educational portfolio project. All business details, reviews and contact information are fictional.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

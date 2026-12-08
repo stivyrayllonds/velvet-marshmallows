@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Collect points and enjoy little treats with the Velvet Marshmallows rewards card.">
+    <title>Staff Panel | Velvet Marshmallows.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js" defer></script>
+    <script src="account-link.js" defer></script>
+    <script src="staff-link.js" defer></script>
+    <script src="staff-auth.js" defer></script>
+    <script src="staff-panel.js" defer></script>
+    <script src="customer-details.js" defer></script>
+    <script src="customers.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Velvet <span>Marshmallows.</span></a>
+
+            <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navigation">
+    <a href="index.html">Home</a>
+    <a href="index.html#story">Our Story</a>
+    <a href="menu.html">Menu</a>
+    <a href="index.html#reviews">Reviews</a>
+    <a href="rewards.html">Rewards</a>
+    <a href="staff.html" class="staff-link" hidden>Staff Panel</a>
+    <a href="login.html" class="account-link">My Account</a>
+</nav>
+
+            <a href="menu.html" class="button button-small header-cta">Explore Menu</a>
+        </div>
+    </header>
+
+    
+<main>
+
+    <section class="auth-section">
+
+        <div class="auth-container">
+
+            <div class="auth-card">
+
+                <p class="eyebrow">VELVET MARSHMALLOWS</p>
+
+                <h1>Staff <span>Panel</span></h1>
+
+                <p class="auth-description">
+                    Search for a customer and award loyalty points
+                    for their purchase.
+                </p>
+
+                <!-- CUSTOMER SEARCH -->
+
+                <form id="customer-search-form" class="auth-form">
+
+                    <div class="auth-field">
+                        <label for="customer-email">
+                            Customer email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="customer-email"
+                            placeholder="customer@example.com"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="button auth-submit">
+                        Find Customer
+                    </button>
+
+                    <p id="customer-message" class="auth-message"></p>
+
+                </form>
+
+                <!-- CUSTOMER INFORMATION -->
+
+                <div id="customer-result" hidden>
+
+                    <div class="customer-info">
+
+                        <p class="eyebrow">CUSTOMER FOUND</p>
+
+                        <h2 id="customer-name"></h2>
+
+                        <p>
+                            Current balance:
+                            <strong id="customer-balance">0</strong>
+                            points
+                        </p>
+
+                    </div>
+
+                    <!-- AWARD POINTS -->
+
+                    <form id="points-form" class="auth-form">
+
+                        <div class="auth-field">
+                            <label for="purchase-amount">
+                                Purchase amount (€)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="purchase-amount"
+                                min="1"
+                                max="10000"
+                                step="0.01"
+                                placeholder="12.50"
+                                required
+                            >
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="order-reference">
+                                Order reference
+                            </label>
+
+                            <input
+                                type="text"
+                                id="order-reference"
+                                placeholder="ORDER-001"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="button auth-submit">
+                            Award Points
+                        </button>
+
+                        <p id="points-message" class="auth-message"></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!-- CUSTOMER DIRECTORY -->
+<section class="customers-section section-padding" id="customers-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">YOUR CUSTOMER COMMUNITY</p>
+            <h2>All <span>Customers.</span></h2>
+            <p>Manage your members and keep track of their rewards.</p>
+        </div>
+
+        <div class="customers-card">
+
+            <div class="customers-header">
+                <h3>Customer Directory</h3>
+
+                <span id="customers-count">
+                    0 customers
+                </span>
+            </div>
+
+            <div class="customers-search">
+                <input
+                    type="search"
+                    id="customers-filter"
+                    placeholder="Search by name or email..."
+                >
+            </div>
+
+            <p id="customers-message" class="auth-message">
+                Loading customers...
+            </p>
+
+            <div class="customers-table-wrapper" id="customers-table-wrapper" hidden>
+
+                <table class="customers-table">
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Points</th>
+                            <th>Joined</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customers-table-body">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CUSTOMER DETAILS -->
+<section class="customer-details-section" id="customer-details-section" hidden>
+
+    <div class="container">
+
+        <div class="customer-details-card">
+
+            <div class="customer-details-header">
+
+                <div>
+                    <p class="eyebrow">CUSTOMER PROFILE</p>
+                    <h2 id="details-customer-name">Customer Name</h2>
+                    <p id="details-customer-email"></p>
+                </div>
+
+                <button
+                    type="button"
+                    class="button details-close-button"
+                    id="close-customer-details"
+                >
+                    Close
+                </button>
+
+            </div>
+
+            <!-- CUSTOMER STATISTICS -->
+
+            <div class="customer-stats-grid">
+
+                <div class="customer-stat">
+                    <span>Current Balance</span>
+                    <strong id="details-points">0</strong>
+                    <small>points</small>
+                </div>
+
+                <div class="customer-stat">
+                    <span>Total Purchases</span>
+                    <strong id="details-purchases">0</strong>
+                    <small>orders</small>
+                </div>
+
+                <div class="customer-stat">
+                    <span>Total Spent</span>
+                    <strong id="details-spent">€0.00</strong>
+                    <small>purchase value</small>
+                </div>
+
+                <div class="customer-stat">
+                    <span>Points Earned</span>
+                    <strong id="details-earned">0</strong>
+                    <small>points</small>
+                </div>
+
+                <div class="customer-stat">
+                    <span>Rewards Redeemed</span>
+                    <strong id="details-rewards">0</strong>
+                    <small>rewards</small>
+                </div>
+
+                <div class="customer-stat">
+                    <span>Points Redeemed</span>
+                    <strong id="details-redeemed">0</strong>
+                    <small>points</small>
+                </div>
+
+            </div>
+
+            <!-- PURCHASE HISTORY -->
+
+            <div class="customer-details-history">
+
+                <h3>Purchase History</h3>
+
+                <div class="history-table-wrapper">
+
+                    <table class="history-table">
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Order</th>
+                                <th>Amount</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="details-transactions-body">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="details-no-transactions" class="history-message" hidden>
+                    No purchases yet.
+                </p>
+
+            </div>
+
+            <!-- REDEEMED REWARDS -->
+
+            <div class="customer-details-history">
+
+                <h3>Redeemed Rewards</h3>
+
+                <div id="details-rewards-list"></div>
+
+                <p id="details-no-rewards" class="history-message" hidden>
+                    No redeemed rewards yet.
+                </p>
+
+            </div>
+
+            <p id="details-loading" class="history-message" hidden>
+                Loading customer details...
+            </p>
+
+            <p id="details-error" class="auth-message"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Velvet <span>Marshmallows.</span></a>
+                    <p>Warm cups, sweet moments and a little everyday magic.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <a href="index.html">Home</a>
+                    <a href="menu.html">Our Menu</a>
+                    <a href="rewards.html">Rewards Card</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Find Us</h3>
+                    <p>12 Coffee Lane, Sweetville</p>
+                    <p>Monday – Sunday</p>
+                    <p>8:00 AM – 8:00 PM</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Say Hello</h3>
+                    <a href="mailto:hello@velvetmarshmallows.example">hello@velvetmarshmallows.example</a>
+                    <a href="tel:+10000000000">+1 (000) 000-0000</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span class="current-year">2026</span> Velvet Marshmallows. All rights reserved.</p>
+                <p class="disclaimer">This is an educational portfolio project. All business details, reviews and contact information are fictional.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

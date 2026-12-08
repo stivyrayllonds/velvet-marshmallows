@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Collect points and enjoy little treats with the Velvet Marshmallows rewards card.">
+    <title>Rewards Card | Velvet Marshmallows</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js" defer></script>
+    <script src="account-link.js" defer></script>
+    <script src="staff-link.js" defer></script>
+    <script src="rewards-auth.js" defer></script>
+    <script src="profile.js" defer></script>
+    <script src="history.js" defer></script>
+    <script src="redeem.js" defer></script>
+    <script src="my-rewards.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Velvet <span>Marshmallows.</span></a>
+
+            <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navigation">
+    <a href="index.html">Home</a>
+    <a href="index.html#story">Our Story</a>
+    <a href="menu.html">Menu</a>
+    <a href="index.html#reviews">Reviews</a>
+    <a href="rewards.html" class="active">Rewards</a>
+    <a href="staff.html" class="staff-link" hidden>Staff Panel</a>
+    <a href="login.html" class="account-link">My Account</a>
+</nav>
+
+            <a href="menu.html" class="button button-small header-cta">Explore Menu</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">A LITTLE THANK YOU</p>
+                <h1>Your <span>Rewards Card</span></h1>
+                <p>Every cup brings a little something extra.</p>
+                <div class="page-decoration">♡ ✳ ♡</div>
+            </div>
+        </section>
+
+        <section class="rewards-section section-padding">
+            <div class="container">
+                <div class="rewards-layout">
+
+                    <!-- LOYALTY CARD -->
+                    <div class="loyalty-card">
+                        <div class="loyalty-card-top">
+                            <span class="loyalty-logo">Velvet<br>Marshmallows.</span>
+                            <span class="loyalty-star">✳</span>
+                        </div>
+
+                        <div class="loyalty-card-middle">
+                            <p>YOUR LITTLE MOMENTS</p>
+                            <h2>Deserve a little <em>extra.</em></h2>
+                        </div>
+
+                        <div class="loyalty-card-bottom">
+                            <div>
+                                <span class="card-caption">REWARDS MEMBER</span>
+                                <strong id="profile-name">Loading...</strong>
+                            </div>
+
+                            <!-- Decorative QR illustration, not a real QR code -->
+                            <div class="fake-qr" aria-label="Decorative QR-style pattern">
+                                <span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span>
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- POINTS BALANCE -->
+                    <div class="points-panel">
+                        <p class="eyebrow">YOUR LITTLE REWARD JOURNEY</p>
+                        <h2>Points <span>Balance</span></h2>
+
+                        <div class="points-number">
+                            <strong id="points-balance">0</strong>
+                            <span>points</span>
+                        </div>
+
+                        <p class="points-description">
+                            You're just a few visits away from your next little treat!
+                        </p>
+
+                        <div class="progress-info">
+                            <span>Progress to your reward</span>
+                            <strong id="progress-text">0 / 300</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+
+                        <p class="points-hint" id="points-hint">
+                        300 more points until your €5 reward.
+                        </p>
+
+
+<button
+    type="button"
+    class="button redeem-button"
+    id="redeem-button"
+    disabled
+>
+    Redeem 300 Points for €5
+</button>
+
+<p class="auth-message" id="redeem-message"></p>
+
+
+                        <a href="menu.html" class="button">Choose Your Next Treat</a>
+                        <button type="button" class="button logout-button" id="logout-button">
+                        Log Out
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MY PROFILE -->
+        <section class="profile-section section-padding">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">YOUR LITTLE SPACE</p>
+                    <h2>My <span>Profile.</span></h2>
+                    <p>Manage your personal information and account settings.</p>
+                </div>
+
+                <div class="profile-layout">
+
+                    <!-- PERSONAL INFORMATION -->
+                    <div class="auth-card profile-card">
+
+                        <h2>Personal Information</h2>
+
+                        <p class="auth-description">
+                            Keep your account details up to date.
+                        </p>
+
+                        <form id="profile-form" class="auth-form">
+
+                            <div class="auth-field">
+                                <label for="profile-full-name">
+                                    Full Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="profile-full-name"
+                                    placeholder="Your full name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="auth-field">
+                                <label for="profile-email">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="profile-email"
+                                    placeholder="Your email address"
+                                    required
+                                >
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="button auth-submit"
+                            >
+                                Save Changes
+                            </button>
+
+                            <p
+                                class="auth-message"
+                                id="profile-message"
+                            ></p>
+
+                        </form>
+
+                    </div>
+
+                    <!-- CHANGE PASSWORD -->
+                    <div class="auth-card profile-card">
+
+                        <h2>Change Password</h2>
+
+                        <p class="auth-description">
+                            Choose a new password for your account.
+                        </p>
+
+                        <form id="change-password-form" class="auth-form">
+
+                            <div class="auth-field">
+                                <label for="profile-new-password">
+                                    New Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="profile-new-password"
+                                    placeholder="Enter new password"
+                                    minlength="6"
+                                    required
+                                >
+                            </div>
+
+                            <div class="auth-field">
+                                <label for="profile-confirm-password">
+                                    Confirm New Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="profile-confirm-password"
+                                    placeholder="Repeat new password"
+                                    minlength="6"
+                                    required
+                                >
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="button auth-submit"
+                            >
+                                Update Password
+                            </button>
+
+                            <p
+                                class="auth-message"
+                                id="password-message"
+                            ></p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+<!-- PURCHASE HISTORY -->
+<section class="history-section section-padding">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">YOUR LITTLE JOURNEY</p>
+            <h2>Purchase <span>History.</span></h2>
+            <p>Every visit brings you closer to a little reward.</p>
+        </div>
+
+        <div class="history-card">
+
+            <div class="history-header">
+                <h3>Your Transactions</h3>
+                <span id="transaction-count">0 transactions</span>
+            </div>
+
+            <div id="history-loading" class="history-message">
+                Loading your purchase history...
+            </div>
+
+            <div id="history-empty" class="history-message" hidden>
+                No transactions yet. Your little journey starts with your next visit!
+            </div>
+
+            <div class="history-table-wrapper" id="history-table-wrapper" hidden>
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Order</th>
+                            <th>Amount</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="history-table-body">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MY REWARDS -->
+<section class="my-rewards-section section-padding">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">A LITTLE SOMETHING EXTRA</p>
+            <h2>My <span>Rewards.</span></h2>
+            <p>Your redeemed treats, all in one little place.</p>
+        </div>
+
+        <div class="redeemed-rewards-card">
+
+            <div class="redeemed-rewards-header">
+                <h3>Your Redeemed Rewards</h3>
+                <span id="redeemed-count">0 rewards</span>
+            </div>
+
+            <div id="rewards-loading" class="history-message">
+                Loading your rewards...
+            </div>
+
+            <div id="rewards-empty" class="history-message" hidden>
+                You haven't redeemed any rewards yet. Keep collecting points!
+            </div>
+
+            <div id="redeemed-rewards-list"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="rules-section section-padding">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">SIMPLE AS THAT</p>
+                    <h2>How it <span>works.</span></h2>
+                    <p>Good coffee, lovely visits and little rewards along the way.</p>
+                </div>
+
+                <div class="rules-grid">
+                    <article class="rule-card">
+                        <span class="rule-number">01</span>
+                        <div class="rule-icon">☕</div>
+                        <h3>Enjoy your coffee</h3>
+                        <p>Order any drink from our menu and enjoy your favorite moment.</p>
+                    </article>
+
+                    <article class="rule-card">
+                        <span class="rule-number">02</span>
+                        <div class="rule-icon">✳</div>
+                        <h3>Collect points</h3>
+                        <p>Earn 1 point for every €1 spent at Velvet Marshmallows.</p>
+                    </article>
+
+                    <article class="rule-card">
+                        <span class="rule-number">03</span>
+                        <div class="rule-icon">🎁</div>
+                        <h3>Enjoy your reward</h3>
+                        <p>Collect 300 points and redeem them for a €5 discount on your next order.</p>
+                    </article>
+                </div>
+
+                <div class="rules-note">
+                    <p><strong>A little reminder:</strong> Points and rewards shown here are fictional examples created for this portfolio project.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Velvet <span>Marshmallows.</span></a>
+                    <p>Warm cups, sweet moments and a little everyday magic.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <a href="index.html">Home</a>
+                    <a href="menu.html">Our Menu</a>
+                    <a href="rewards.html">Rewards Card</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Find Us</h3>
+                    <p>12 Coffee Lane, Sweetville</p>
+                    <p>Monday – Sunday</p>
+                    <p>8:00 AM – 8:00 PM</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Say Hello</h3>
+                    <a href="mailto:hello@velvetmarshmallows.example">hello@velvetmarshmallows.example</a>
+                    <a href="tel:+10000000000">+1 (000) 000-0000</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span class="current-year">2026</span> Velvet Marshmallows. All rights reserved.</p>
+                <p class="disclaimer">This is an educational portfolio project. All business details, reviews and contact information are fictional.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

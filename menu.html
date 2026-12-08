@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore the Velvet Marshmallows menu of cozy hot drinks, iced coffees and sweet treats.">
+    <title>Our Menu | Velvet Marshmallows</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js" defer></script>
+    <script src="account-link.js" defer></script>
+    <script src="staff-link.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Velvet <span>Marshmallows.</span></a>
+
+            <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="navigation">
+    <a href="index.html">Home</a>
+    <a href="index.html#story">Our Story</a>
+    <a href="menu.html" class="active">Menu</a>
+    <a href="index.html#reviews">Reviews</a>
+    <a href="rewards.html">Rewards</a>
+    <a href="staff.html" class="staff-link" hidden>Staff Panel</a>
+    <a href="login.html" class="account-link">My Account</a>
+</nav>
+
+            <a href="rewards.html" class="button button-small header-cta">Rewards Card</a>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">MADE WITH A LITTLE LOVE</p>
+                <h1>Our <span>Menu</span></h1>
+                <p>Something warm, something sweet, something just for you.</p>
+                <div class="page-decoration">♡ ✳ ♡</div>
+            </div>
+        </section>
+
+        <!-- HOT DRINKS -->
+        <section class="menu-section section-padding">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">WARM & COZY</p>
+                    <h2>Hot <span>Drinks</span></h2>
+                    <p>Little moments of comfort in every cup.</p>
+                </div>
+
+                <div class="menu-grid">
+
+                    <article class="menu-item">
+                        <img src="images/velvet-cappuccino.jpg" alt="Velvet Cappuccino" class="menu-item-image">
+
+                        <div class="menu-item-top">
+                            <h3>Velvet Cappuccino</h3>
+                            <strong>€4.50</strong>
+                        </div>
+                        <p>Fresh espresso, steamed milk and a soft layer of milk foam.</p>
+                        <span class="menu-tag">A classic favorite</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="images/vanilla-cloud-latte.jpg" alt="Vanilla Cloud Latte" class="menu-item-image">
+
+                        <div class="menu-item-top">
+                            <h3>Vanilla Cloud Latte</h3>
+                            <strong>€5.00</strong>
+                        </div>
+                        <p>Espresso, steamed milk, vanilla syrup and a delicate foam topping.</p>
+                        <span class="menu-tag">Sweet & smooth</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="images/caramel-macchiato.jpg" alt="Caramel Macchiato" class="menu-item-image">
+
+                        <div class="menu-item-top">
+                            <h3>Caramel Macchiato</h3>
+                            <strong>€5.20</strong>
+                        </div>
+                        <p>Rich espresso, creamy milk, vanilla and a drizzle of caramel.</p>
+                        <span class="menu-tag">Caramel lover's choice</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="images/marshmallow-mocha.jpg" alt="Marshmallow Mocha" class="menu-item-image">
+
+                        <div class="menu-item-top">
+                            <h3>Marshmallow Mocha</h3>
+                            <strong>€5.50</strong>
+                        </div>
+                        <p>Espresso, chocolate sauce, steamed milk and fluffy marshmallows.</p>
+                        <span class="menu-tag">Our signature drink</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="images/classic-hot-chocolate.jpg" alt="Classic Hot Chocolate" class="menu-item-image">
+
+                        <div class="menu-item-top">
+                            <h3>Classic Hot Chocolate</h3>
+                            <strong>€4.80</strong>
+                        </div>
+                        <p>Silky melted chocolate, warm milk, whipped cream and cocoa powder.</p>
+                        <span class="menu-tag">Cozy & chocolatey</span>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- COLD DRINKS -->
+        <section class="cold-menu-section section-padding">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">COOL & REFRESHING</p>
+                    <h2>Cold <span>Drinks</span></h2>
+                    <p>A little refreshment for your everyday moments.</p>
+                </div>
+
+                <div class="menu-grid">
+
+                    <article class="menu-item">
+                        <img src="images/iced-vanilla-latte.jpg" alt="Iced Vanilla Latte" class="menu-item-image">
+
+                        <div class="menu-item-top">
+                            <h3>Iced Vanilla Latte</h3>
+                            <strong>€5.00</strong>
+                        </div>
+                        <p>Chilled espresso, cold milk, vanilla syrup and ice cubes.</p>
+                        <span class="menu-tag">Smooth & refreshing</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="images/strawberry-cloud.jpg" alt="Strawberry Cloud" class="menu-item-image">
+
+                        <div class="menu-item-top">
+                            <h3>Strawberry Cloud</h3>
+                            <strong>€5.50</strong>
+                        </div>
+                        <p>Strawberry milk, vanilla cream, ice and a sweet strawberry drizzle.</p>
+                        <span class="menu-tag">A little fruity magic</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="images/iced-caramel-macchiato.jpg" alt="Iced Caramel Macchiato" class="menu-item-image">
+
+                        <div class="menu-item-top">
+                            <h3>Iced Caramel Macchiato</h3>
+                            <strong>€5.50</strong>
+                        </div>
+                        <p>Espresso, cold milk, vanilla syrup, ice and caramel sauce.</p>
+                        <span class="menu-tag">A chilled classic</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="images/iced-matcha-latte.jpg" alt="Iced Matcha Latte" class="menu-item-image">
+
+                        <div class="menu-item-top">
+                            <h3>Iced Matcha Latte</h3>
+                            <strong>€5.20</strong>
+                        </div>
+                        <p>Premium matcha green tea, milk and ice, gently whisked together.</p>
+                        <span class="menu-tag">Fresh & earthy</span>
+                    </article>
+
+                    <article class="menu-item">
+                        <img src="images/chocolate-frappe.jpg" alt="Chocolate Frappe" class="menu-item-image">
+
+                        <div class="menu-item-top">
+                            <h3>Chocolate Frappe</h3>
+                            <strong>€5.80</strong>
+                        </div>
+                        <p>Blended coffee, chocolate, milk, ice and whipped cream.</p>
+                        <span class="menu-tag">For chocolate fans</span>
+                    </article>
+
+                </div>
+
+                <div class="menu-note">
+                    <p>All drinks are made fresh with love. Please let our team know about any allergies or dietary preferences.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Velvet <span>Marshmallows.</span></a>
+                    <p>Warm cups, sweet moments and a little everyday magic.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <a href="index.html">Home</a>
+                    <a href="menu.html">Our Menu</a>
+                    <a href="rewards.html">Rewards Card</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Find Us</h3>
+                    <p>12 Coffee Lane, Sweetville</p>
+                    <p>Monday – Sunday</p>
+                    <p>8:00 AM – 8:00 PM</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Say Hello</h3>
+                    <a href="mailto:hello@velvetmarshmallows.example">hello@velvetmarshmallows.example</a>
+                    <a href="tel:+10000000000">+1 (000) 000-0000</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span class="current-year">2026</span> Velvet Marshmallows. All rights reserved.</p>
+                <p class="disclaimer">This is an educational portfolio project. All business details, reviews and contact information are fictional.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
